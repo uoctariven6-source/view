@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수능 한국사 올인원 학습 플랫폼 (2022 개정 교육과정)</title>
+    <style>
+        :root {
+            --navy-900: #0a1628;
+            --navy-800: #112240;
+            --navy-700: #1d3557;
+            --navy-600: #2b4c7e;
+            --blue-accent: #2563eb;
+            --blue-light: #eff6ff;
+            --white: #ffffff;
+            --bg-main: #f4f6f9;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+
+            /* 시대별 고유 컬러 */
+            --era-ancient: #0d9488;
+            --era-goryeo: #7c3aed;
+            --era-joseon: #d97706;
+            --era-opening: #2563eb;
+            --era-colonial: #dc2626;
+            --era-modern: #059669;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 상단 내비게이션 바 */
+        .navbar {
+            background-color: var(--navy-900);
+            color: var(--white);
+            height: 64px;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 8px rgba(10, 22, 40, 0.18);
+            gap: 1rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--white);
+            font-size: 1.25rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .logo-badge {
+            background-color: var(--blue-accent);
+            font-size: 0.72rem;
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 380px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 2.2rem 0.5rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid var(--navy-600);
+            background-color: var(--navy-800);
+            color: var(--white);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: #94a3b8;
+        }
+
+        .search-box input:focus {
+            border-color: #60a5fa;
+            background-color: #162b4d;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 0.6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        /* 레이아웃 */
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 64px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: var(--white);
+            border-right: 1px solid var(--border-color);
+            padding: 1.25rem 0.85rem;
+            flex-shrink: 0;
+            position: sticky;
+            top: 64px;
+            height: calc(100vh - 64px);
+            overflow-y: auto;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 22, 40, 0.5);
+            z-index: 140;
+        }
+
+        .nav-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: 0 0.75rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.04em;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 0.6rem 0.75rem;
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-item:hover {
+            background-color: var(--bg-main);
+            color: var(--navy-800);
+        }
+
+        .nav-item.active {
+            background-color: var(--navy-800);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .nav-badge {
+            font-size: 0.75rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 10px;
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .nav-item.active .nav-badge {
+            background-color: var(--white);
+            color: var(--navy-900);
+        }
+
+        /* 메인 콘텐츠 영역 */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1040px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--navy-800);
+            padding-bottom: 0.85rem;
+        }
+
+        .page-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--navy-900);
+        }
+
+        .page-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* 필터 바 */
+        .filter-bar {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.45rem 0.9rem;
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            color: var(--text-secondary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--navy-700);
+            color: var(--navy-800);
+        }
+
+        .filter-btn.active {
+            background-color: var(--navy-800);
+            color: var(--white);
+            border-color: var(--navy-800);
+        }
+
+        /* 카드 공통 */
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .era-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            color: var(--white);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .type-badge {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background-color: var(--bg-main);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .type-badge.real-exam {
+            background-color: var(--blue-light);
+            color: var(--blue-accent);
+            border-color: #bfdbfe;
+        }
+
+        .card-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            margin-bottom: 0.75rem;
+        }
+
+        .concept-list {
+            padding-left: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .concept-list li {
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        .cause-box {
+            background-color: #f8fafc;
+            border-left: 3px solid var(--navy-700);
+            padding: 0.8rem 1rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .cause-box strong {
+            color: var(--navy-800);
+        }
+
+        /* 버튼 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--navy-800);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--navy-700);
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-main);
+        }
+
+        .btn-completed {
+            background-color: var(--success-bg);
+            color: var(--success);
+            border-color: #86efac;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+
+        /* 대시보드 홈 */
+        .hero-banner {
+            background-color: var(--navy-800);
+            color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-banner h1 {
+            font-size: 1.65rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-banner p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-top: 0.25rem;
+        }
+
+        .progress-bar-wrap {
+            width: 100%;
+            height: 10px;
+            background-color: var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 0.6rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--blue-accent);
+        }
+
+        /* 비교 학습 테이블 */
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 0.75rem;
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            min-width: 520px;
+        }
+
+        .comp-table th, .comp-table td {
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 0.9rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .comp-table th {
+            background-color: var(--navy-800);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .comp-table tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        /* 연표 */
+        .timeline-container {
+            position: relative;
+            padding-left: 1.75rem;
+            border-left: 3px solid var(--navy-700);
+            margin-left: 0.5rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.25rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2.35rem;
+            top: 1.1rem;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 2px var(--navy-700);
+        }
+
+        .timeline-year {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--blue-accent);
+        }
+
+        /* 암기 카드 */
+        .flashcard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .flashcard {
+            background-color: var(--white);
+            border: 2px solid var(--navy-800);
+            border-radius: 8px;
+            min-height: 190px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .flashcard.revealed {
+            background-color: var(--navy-800);
+            color: var(--white);
+        }
+
+        .flashcard-body {
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: center;
+            margin: auto 0;
+            padding: 0.75rem 0;
+        }
+
+        .flashcard-hint {
+            font-size: 0.78rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .flashcard.revealed .flashcard-hint {
+            color: #cbd5e1;
+        }
+
+        /* 퀴즈 & 문제 풀이 */
+        .quiz-passage {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 0.85rem 0;
+            font-size: 0.94rem;
+            white-space: pre-line;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.85rem;
+        }
+
+        .ox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 0.8rem 1rem;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.94rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .ox-group .option-btn {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #e2e8f0;
+            border-color: var(--navy-600);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--danger-bg);
+            border-color: var(--danger);
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+
+        .explanation-box {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-box.correct {
+            background-color: var(--success-bg);
+            color: #14532d;
+            border: 1px solid #86efac;
+        }
+
+        .explanation-box.wrong {
+            background-color: var(--danger-bg);
+            color: #7f1d1d;
+            border: 1px solid #fca5a5;
+        }
+
+        /* 반응형 디자인 (태블릿 & 스마트폰) */
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: inline-block;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                top: 64px;
+                z-index: 150;
+                transition: left 0.2s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .sidebar-overlay.open {
+                display: block;
+            }
+
+            .main-content {
+                padding: 1.25rem;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .navbar {
+                padding: 0 0.85rem;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+
+            .logo-badge {
+                display: none;
+            }
+
+            .search-box {
+                max-width: 190px;
+            }
+
+            .hero-banner {
+                padding: 1.35rem;
+            }
+
+            .hero-banner h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="메뉴 열기">☰</button>
+            <div class="logo" onclick="app.navigate('home')">
+                <span class="logo-text">수능 한국사 올인원</span>
+                <span class="logo-badge">2022 개정</span>
+            </div>
+        </div>
+        <div class="search-box">
+            <input type="text" id="global-search" placeholder="개념, 인물, 사건, 연도 검색..." autocomplete="off">
+            <button class="search-clear" id="search-clear" title="검색어 지우기">✕</button>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="nav-group">
+                <div class="nav-group-title">학습 홈</div>
+                <button class="nav-item active" data-view="home" onclick="app.navigate('home')">학습 대시보드</button>
+            </div>
+            <div class="nav-group">
+                <div class="nav-group-title">핵심 개념 마스터</div>
+                <button class="nav-item" data-view="concepts" onclick="app.navigate('concepts')">시대별 전체 개념</button>
+                <button class="nav-item" data-view="figures" onclick="app.navigate('figures')">주요 사건 및 인물</button>
+                <button class="nav-item" data-view="compare" onclick="app.navigate('compare')">시대별 비교 학습</button>
+                <button class="nav-item" data-view="timeline" onclick="app.navigate('timeline')">전체 역사 연표</button>
+                <button class="nav-item" data-view="flashcards" onclick="app.navigate('flashcards')">핵심 암기 카드</button>
+            </div>
+            <div class="nav-group">
+                <div class="nav-group-title">실전 문제 풀이</div>
+                <button class="nav-item" data-view="quiz-ox" onclick="app.navigate('quiz-ox')">O/X 개념 퀴즈</button>
+                <button class="nav-item" data-view="quiz-multi" onclick="app.navigate('quiz-multi')">5지선다형 실전 풀이</button>
+            </div>
+            <div class="nav-group">
+                <div class="nav-group-title">나만의 학습 관리</div>
+                <button class="nav-item" data-view="wrong-note" onclick="app.navigate('wrong-note')">
+                    <span>오답 노트</span>
+                    <span class="nav-badge" id="wrong-count-badge">0</span>
+                </button>
+                <button class="nav-item" data-view="stats" onclick="app.navigate('stats')">학습 진도 및 통계</button>
+            </div>
+        </aside>
+
+        <main class="main-content" id="app-content"></main>
+    </div>
+
+    <script>
+        const HISTORY_DB = {
+            eras: [
+                { id: 'ancient', name: '선사~고대', color: 'var(--era-ancient)' },
+                { id: 'goryeo', name: '고려 시대', color: 'var(--era-goryeo)' },
+                { id: 'joseon', name: '조선 시대', color: 'var(--era-joseon)' },
+                { id: 'opening', name: '개항기', color: 'var(--era-opening)' },
+                { id: 'colonial', name: '일제 강점기', color: 'var(--era-colonial)' },
+                { id: 'modern', name: '현대', color: 'var(--era-modern)' }
+            ],
+
+            concepts: [
+                {
+                    id: 'con-1',
+                    eraId: 'ancient',
+                    title: '선사 시대의 생활과 고조선의 성립',
+                    points: [
+                        '구석기 시대: 뗀석기(주먹도끼, 슴베찌르개) 사용, 사냥과 채집, 동굴이나 막집 거주, 이동 생활.',
+                        '신석기 시대: 간석기와 빗살무늬 토기 사용, 농경과 목축 시작(신석기 혁명), 움집 거주, 정착 생활, 애니미즘·샤머니즘·토테미즘 등 원시 신앙 발생.',
+                        '청동기 시대: 비파형 동검, 미송리식 토기, 고인돌 축조, 사유 재산과 계급 발생, 군장 등장.',
+                        '고조선: 단군왕검이 건국(BC 2333), 8조법(생명·노동력·사유 재산 중시), 위만 집권 이후 중계 무역으로 번성하다 한 무제의 침략으로 멸망(BC 108).'
+                    ],
+                    causeEffect: '농경과 목축의 시작(원인) → 한곳에 머물며 식량을 생산하게 됨 → 움집을 짓고 정착 생활 시작(결과). 이후 벼농사 발달과 청동기 보급으로 잉여 생산물이 늘어나며 계급과 국가(고조선)가 출현함.'
+                },
+                {
+                    id: 'con-2',
+                    eraId: 'ancient',
+                    title: '삼국의 발전과 남북국 시대의 전개',
+                    points: [
+                        '고구려: 소수림왕(불교 공인, 태학 설립, 율령 반포) → 광개토대왕(영토 확장, 신라에 침입한 왜 격퇴) → 장수왕(평양 천도, 남진 정책, 한성 함락).',
+                        '백제: 근초고왕(마한 정복, 고구려 평양성 공격) → 무령왕(22담로에 왕족 파견) → 성왕(사비 천도, 국호를 남부여로 개칭, 관산성 전투에서 전사).',
+                        '신라: 법흥왕(불교 공인, 율령 반포, 금관가야 병합) → 진흥왕(한강 유역 장악, 화랑도 개편, 단양 적성비 및 4개의 순수비 건립).',
+                        '통일 신라와 발해: 신라가 나당 연합을 결성해 백제(660)·고구려(668)를 멸망시킨 뒤, 매소성·기벌포 전투에서 당을 몰아내고 삼국 통일 달성(676). 이후 대조영이 고구려 유민과 말갈인을 이끌고 발해를 건국(698)하여 남북국 시대 형성.'
+                    ],
+                    causeEffect: '신라 진흥왕의 한강 유역 차지(원인) → 중국과의 직접 교류 통로 확보로 신라가 삼국 통일의 주도권을 잡게 됨(결과).'
+                },
+                {
+                    id: 'con-3',
+                    eraId: 'goryeo',
+                    title: '고려의 건국과 통치 체제 정비',
+                    points: [
+                        '태조 왕건: 후삼국 통일(936), 호족 포섭(혼인 정책, 사성 정책)과 견제(사심관 제도, 기인 제도), 훈요 10조 작성, 북진 정책 추진.',
+                        '광종: 노비안검법 실시(호족의 경제·군사 기반 약화 및 국가 재정 확충), 과거제 도입(쌍기의 건의, 유교적 소양을 갖춘 신진 세력 등용).',
+                        '성종: 최승로의 시무 28조 수용(유교 정치 이념 확립), 지방에 12목 설치 및 지방관 파견, 국자감 정비.',
+                        '중앙 및 지방 제도: 2성 6부제(중서문하성·상서성·6부)와 도병마사·식목도감(독자적 회의 기구), 5도 양계(일반 행정 구역인 5도에 안찰사, 국방 요충지인 양계에 병마사 파견).'
+                    ],
+                    causeEffect: '건국 초기 호족 세력의 막강한 군사·경제력(원인) → 광종이 노비안검법과 과거제를 실시하여 왕권을 강화하고 문벌 사회의 토대를 마련함(결과).'
+                },
+                {
+                    id: 'con-4',
+                    eraId: 'goryeo',
+                    title: '무신 정권과 원 간섭기, 공민왕의 개혁',
+                    points: [
+                        '무신 정변(1170): 문신 우대와 무신 차별에 반발해 정중부·이의방 등이 정변을 일으켜 권력 장악.',
+                        '최씨 무신 정권: 최충헌이 교정도감을 설치해 최고 권력 기구로 삼음. 최우 때 정방(인사 기구) 설치 및 강화도 천도로 대몽 항쟁 전개.',
+                        '원 간섭기: 개경 환도 이후 쌍성총관부·동녕부·탐라총관부 설치(영토 상실), 정동행성 설치, 권문세족의 농장 확대.',
+                        '공민왕의 반원 자주 개혁: 쌍성총관부 무력 수복, 정동행성 이문소 폐지, 신돈을 등용해 전민변정도감 설치(권문세족이 빼앗은 토지와 노비 환원).'
+                    ],
+                    causeEffect: '공민왕의 강력한 반원·개혁 정책 추진(원인) → 권문세족의 반발 속에서도 과거제를 통해 성장한 신진 사대부가 정치 세력으로 대두하는 계기가 됨(결과).'
+                },
+                {
+                    id: 'con-5',
+                    eraId: 'joseon',
+                    title: '조선의 건국과 유교적 통치 체제 확립',
+                    points: [
+                        '조선 건국(1392): 위화도 회군(1388)과 과전법(1391)을 거쳐 이성계와 급진파 신진 사대부가 한양을 도읍으로 건국.',
+                        '태종: 6조 직계제 실시(의정부 권한 약화), 사병 혁파, 호패법 실시로 왕권과 국가 재정 강화.',
+                        '세종: 의정부 서사제 실시(왕권과 신권의 조화), 집현전 설치, 훈민정음 창제(1443) 및 반포(1446), 4군 6진 개척.',
+                        '성종: 경국대전 완성 및 반포(1485, 유교적 법치주의 통치 체제 확립), 홍문관 설치(3사 체제 완성: 사헌부·사간원·홍문관).'
+                    ],
+                    causeEffect: '국왕 중심의 신속한 정책 집행 필요성(원인) → 태종·세조 때 6조 직계제 시행(결과) / 재상과의 합의를 통한 안정적 국정 운영 추구(원인) → 세종 때 의정부 서사제 시행(결과).'
+                },
+                {
+                    id: 'con-6',
+                    eraId: 'joseon',
+                    title: '양란의 극복과 조선 후기 사회·경제 변동',
+                    points: [
+                        '임진왜란(1592~1598): 이순신의 수군 활약(한산도 대첩, 명량 대첩), 의병 활동, 조명 연합군의 평양성 탈환으로 극복.',
+                        '병자호란(1636): 청의 군신 관계 요구 거부로 침략 발발, 인조가 남한산성에서 항전하다 삼전도에서 굴욕적 화의 체결.',
+                        '수취 체제의 개편: 대동법(공납을 토지 결수에 따라 쌀·베·동전으로 납부 → 공인 성장과 상품 화폐 경제 발달), 균역법(영조, 군포를 1년 2필에서 1필로 감면).',
+                        '영조와 정조의 탕평 정치: 영조(탕평비 건립, 서원 정리, 속대전 편찬), 정조(규장각 육성, 초계문신제, 장용영 설치, 수원 화성 축조).'
+                    ],
+                    causeEffect: '방납의 폐단으로 인한 농민 몰락(원인) → 광해군 때 시작해 전국으로 확대된 대동법 실시(결과) → 관청에 물품을 조달하는 공인이 등장하며 상품 화폐 경제가 발달함.'
+                },
+                {
+                    id: 'con-7',
+                    eraId: 'opening',
+                    title: '흥선 대원군의 정책과 개항 이후 근대화 운동',
+                    points: [
+                        '흥선 대원군: 비변사 축소·폐지, 경복궁 중건(당백전 발행), 서원 47개소만 남기고 철폐, 호포제 실시(양반에게도 군포 징수), 병인양요(1866)·신미양요(1871) 격퇴 후 척화비 건립.',
+                        '강화도 조약(1876): 운요호 사건을 계기로 일본과 체결한 최초의 근대적 조약이자 불평등 조약(해안 측량권, 영사 재판권 인정).',
+                        '임오군란(1882)과 갑신정변(1884): 구식 군인 차별에 반발한 임오군란 이후 청의 내정 간섭 심화 → 김옥균 등 급진 개화파가 개혁 정강 14개조를 내세우며 갑신정변을 일으켰으나 3일 만에 실패.',
+                        '동학 농민 운동(1894): 고부 농민 봉기 → 황토현·황룡촌 전투 승리 → 전주화약 체결 후 집강소 설치(폐정 개혁안 실천) → 일본의 경복궁 점령에 맞서 2차 봉기했으나 우금치 전투에서 패배.'
+                    ],
+                    causeEffect: '전주화약 이후 청·일 양국 군대의 철수 지연과 일본의 경복궁 무력 점령(원인) → 반봉건에 이어 반외세(항일 구국) 기치를 내건 동학 농민군의 2차 봉기 발생(결과).'
+                },
+                {
+                    id: 'con-8',
+                    eraId: 'opening',
+                    title: '갑오개혁, 독립협회, 대한제국과 국권 피탈',
+                    points: [
+                        '갑오·을미개혁(1894~1896): 군국기무처 중심 1차 개혁(과거제 및 신분제 폐지, 조혼 금지), 홍범 14조 반포(2차), 단발령·태양력 시행(을미개혁).',
+                        '독립협회(1896~1898): 서재필 등이 창립, 독립문 건립, 독립신문 발간, 만민공동회 개최(러시아의 절영도 조차 요구 저지, 의회 설립 운동 추진).',
+                        '대한제국 수립(1897): 고종이 환구단에서 황제로 즉위, 구본신참 원칙의 광무개혁 추진(대한국 국제 반포, 양전 사업 및 지계 발급).',
+                        '국권 피탈 과정: 러일 전쟁 중 한일의정서·제1차 한일 협약(고문 정치) → 을사늑약(1905, 외교권 박탈, 통감부 설치) → 고종의 헤이그 특사 파견과 강제 퇴위 → 한일 신협약(군대 해산) → 경술국치(1910).'
+                    ],
+                    causeEffect: '을사늑약의 부당함을 국제 사회에 알리려던 고종의 헤이그 특사 파견(원인) → 일제가 이를 구실로 고종을 강제 퇴위시키고 한일 신협약을 강요하여 대한제국 군대를 해산시킴(결과).'
+                },
+                {
+                    id: 'con-9',
+                    eraId: 'colonial',
+                    title: '일제의 식민지 통치 방식 변화 (1910~1940년대)',
+                    points: [
+                        '1910년대 무단 통치: 헌병 경찰제 시행, 조선 태형령(한국인에게만 적용), 교원 제복 및 칼 착용, 토지 조사 사업(기한부 신고제, 총독부 지세 수입 증가 및 동양척식주식회사 토지 점유).',
+                        '1920년대 문화 통치: 3·1 운동 이후 표방한 기만적 통치. 보통 경찰제로 전환했으나 경찰 인원과 예산 대폭 증가, 치안유지법 제정(1925), 산미 증식 계획 실시(쌀 증산량보다 수탈량이 많아 한국 식량 사정 악화).',
+                        '1930년대 이후 민족 말살 통치: 중일 전쟁(1937)·태평양 전쟁(1941) 도발 후 병참 기지화 정책. 황국 신민 서사 암송, 신사 참배, 창씨개명 강요, 국가 총동원법(1938) 제정으로 인적·물적 자원 수탈(징용, 징병, 일본군 위안부).'
+                    ],
+                    causeEffect: '1919년 거족적 저항인 3·1 운동의 폭발(원인) → 일제가 무력 탄압만으로는 식민 통치가 어렵다고 판단해 표면적 유화책인 이른바 문화 통치로 선회함(결과).'
+                },
+                {
+                    id: 'con-10',
+                    eraId: 'colonial',
+                    title: '3·1 운동과 대한민국 임시 정부, 다양한 독립운동',
+                    points: [
+                        '3·1 운동(1919): 민족 자결주의와 2·8 독립 선언의 영향, 고종 인산일을 계기로 확산. 비폭력 만세 시위에서 농촌의 무력 항쟁으로 발전.',
+                        '대한민국 임시 정부(1919): 상하이에서 수립(초대 대통령 이승만), 민주 공화제 채택, 비밀 행정 조직인 연통제와 교통국 운영, 독립신문 발간, 구미 위원부 설치.',
+                        '무장 독립 투쟁: 1920년 봉오동 전투(홍범도)와 청산리 대첩(김좌진) 승리 → 1930년대 한중 연합 작전(지청천의 한국독립군, 양세봉의 조선혁명군) 및 김구의 한인 애국단(이봉창, 윤봉길 의거) → 1940년 충칭에서 한국광복군 창설(대일 선전포고, 국내 진공 작전 준비).',
+                        '사회·경제적 민족 운동: 물산 장려 운동(평양에서 조만식 주도, 국산품 애용), 민립 대학 설립 운동, 6·10 만세 운동(1926), 신간회 창립(1927, 비타협적 민족주의자와 사회주의자의 민족 유일당 운동, 광주 학생 항일 운동 지원).'
+                    ],
+                    causeEffect: '윤봉길의 상하이 훙커우 공원 의거(1932) 성공(원인) → 중국 국민당 정부가 대한민국 임시 정부의 항일 역량을 높이 평가해 적극적인 지원을 시작함(결과).'
+                },
+                {
+                    id: 'con-11',
+                    eraId: 'modern',
+                    title: '광복과 대한민국 정부 수립, 6·25 전쟁',
+                    points: [
+                        '광복과 분단 위기: 1945년 8월 15일 광복 이후 38도선을 경계로 미·소 군정 실시. 모스크바 3국 외상 회의(임시 민주 정부 수립, 신탁 통치 논의)를 둘러싸고 좌우 대립 격화.',
+                        '정부 수립 과정: 미소 공동 위원회 결렬 → 유엔 총회의 남북한 인구 비례 총선거 결의 → 소련의 거부로 남한만의 단독 선거 결정 → 김구·김규식의 남북 협상 추진 및 제주 4·3 사건 발생 → 1948년 5·10 총선거(최초의 민주적 보통 선거) → 제헌 헌법 제정 및 1948년 8월 15일 대한민국 정부 수립.',
+                        '6·25 전쟁(1950~1953): 북한의 남침(1950.6.25) → 낙동강 방어선 → 유엔군 참전 및 인천 상륙 작전 → 중국군 개입과 1·4 후퇴 → 휴전 협정 체결(1953.7).'
+                    ],
+                    causeEffect: '모스크바 3국 외상 회의 결정 이후 미소 공동 위원회의 최종 결렬(원인) → 한반도 문제가 유엔으로 이관되어 5·10 총선거를 거쳐 대한민국 정부가 수립됨(결과).'
+                },
+                {
+                    id: 'con-12',
+                    eraId: 'modern',
+                    title: '민주화 운동의 전개와 경제 성장, 평화 통일 노력',
+                    points: [
+                        '4·19 혁명(1960): 이승만 정부의 사사오입 개헌과 3·15 부정 선거에 맞선 학생·시민의 시위로 이승만 대통령 하야.',
+                        '5·18 민주화 운동(1980): 12·12 군사 반란으로 집권한 신군부의 비상계엄 전국 확대와 무력 진압에 맞서 광주 시민들이 시민군을 조직해 항쟁.',
+                        '6월 민주 항쟁(1987): 박종철 고문치사 사건과 4·13 호헌 조치에 분노한 국민들이 대통령 직선제 개헌을 요구하며 전국적 시위 전개 → 6·29 민주화 선언 이끌어냄.',
+                        '경제 성장과 통일 노력: 경제 개발 5개년 계획 추진과 한강의 기적(1977년 수출 100억 달러 달성) → 1997년 외환 위기(IMF 구제 금융, 금 모으기 운동으로 조기 극복). 통일 노력: 7·4 남북 공동 성명(1972, 자주·평화·민족 대단결 원칙), 남북 기본 합의서(1991, 유엔 동시 가입 이후), 6·15 남북 공동 선언(2000, 최초 남북 정상 회담).'
+                    ],
+                    causeEffect: '전두환 정부의 4·13 호헌 조치와 박종철·이한열 열사 사건(원인) → 1987년 6월 민주 항쟁이 폭발하여 5년 단임 대통령 직선제 개헌을 쟁취함(결과).'
+                }
+            ],
+
+            figures: [
+                { id: 'fig-1', eraId: 'ancient', category: '인물', name: '소수림왕 (고구려)', summary: '전진으로부터 불교를 수용하고(372), 국립 교육 기관인 태학을 설립했으며, 율령을 반포하여 고구려 중앙 집권 체제의 기틀을 다진 국왕입니다.' },
+                { id: 'fig-2', eraId: 'ancient', category: '인물', name: '진흥왕 (신라)', summary: '화랑도를 국가적 조직으로 개편하고 한강 유역을 장악하여 삼국 항쟁의 주도권을 확보했습니다. 단양 신라 적성비와 4개의 순수비를 세웠습니다.' },
+                { id: 'fig-3', eraId: 'goryeo', category: '인물', name: '광종 (고려)', summary: '노비안검법을 시행하여 호족의 세력을 약화시키고, 쌍기의 건의를 받아 과거제를 도입하여 왕권을 크게 강화한 고려 제4대 국왕입니다.' },
+                { id: 'fig-4', eraId: 'goryeo', category: '인물', name: '공민왕 (고려)', summary: '쌍성총관부를 공격해 철령 이북의 영토를 수복하고, 신돈을 등용해 전민변정도감을 설치하여 권문세족의 불법적 토지·노비 점유를 바로잡았습니다.' },
+                { id: 'fig-5', eraId: 'joseon', category: '인물', name: '세종 (조선)', summary: '의정부 서사제를 시행하고 집현전을 설치했으며, 훈민정음을 창제했습니다. 4군 6진을 개척하고 쓰시마섬(대마도)을 토벌했습니다.' },
+                { id: 'fig-6', eraId: 'joseon', category: '인물', name: '정조 (조선)', summary: '규장각을 학문 및 정책 연구 기관으로 육성하고, 초계문신제와 장용영을 설치했으며, 수원 화성을 축조해 탕평 정치를 심화했습니다.' },
+                { id: 'fig-7', eraId: 'opening', category: '사건', name: '동학 농민 운동 (1894)', summary: '전봉준 등의 지도 아래 반봉건(폐정 개혁안, 집강소 설치)과 반외세(일본군 축출을 위한 2차 봉기)를 내걸고 전개된 대규모 농민 운동입니다.' },
+                { id: 'fig-8', eraId: 'opening', category: '사건', name: '독립협회 활동 (1896~1898)', summary: '서재필 등이 창립하여 독립문 건립, 독립신문 발간, 만민공동회 개최를 통해 자주 국권·자유 민권·자강 개혁 운동을 펼쳤습니다.' },
+                { id: 'fig-9', eraId: 'colonial', category: '인물', name: '윤봉길 (한인 애국단)', summary: '1932년 상하이 훙커우 공원에서 열린 일왕 생일 및 전승 기념식장에 폭탄을 투척해 일본군 수뇌부를 처단하고 중국 국민당 정부의 임정 지원을 이끌어냈습니다.' },
+                { id: 'fig-10', eraId: 'colonial', category: '사건', name: '신간회 창립 (1927)', summary: '비타협적 민족주의 진영과 사회주의 진영이 연대해 결성한 일제 강점기 최대 규모의 합법적 민족 유일당 단체로, 광주 학생 항일 운동에 진상 조사단을 파견했습니다.' },
+                { id: 'fig-11', eraId: 'modern', category: '사건', name: '5·10 총선거 (1948)', summary: '유엔의 결의에 따라 남한에서 실시된 우리나라 최초의 민주적 보통·평등·직접·비밀 선거로, 제헌 국회를 구성해 대한민국 정부 수립의 토대가 되었습니다.' },
+                { id: 'fig-12', eraId: 'modern', category: '사건', name: '6월 민주 항쟁 (1987)', summary: '4·13 호헌 조치 철폐와 대통령 직선제 개헌을 요구하며 전국의 학생과 시민이 참여한 민주화 운동으로, 6·29 민주화 선언을 이끌어냈습니다.' }
+            ],
+
+            comparisons: [
+                {
+                    id: 'cmp-1',
+                    eraId: 'ancient',
+                    title: '구석기 시대 vs 신석기 시대 비교',
+                    headers: ['구분', '구석기 시대', '신석기 시대'],
+                    rows: [
+                        ['도구', '뗀석기 (주먹도끼, 찍개, 슴베찌르개)', '간석기 (돌괭이, 돌낫, 갈돌과 갈판), 빗살무늬 토기'],
+                        ['경제 생활', '사냥, 채집, 물고기잡이', '농경과 목축의 시작 (식량 생산 단계 진입)'],
+                        ['주거 및 사회', '동굴·바위그늘·막집, 이동 생활, 무리 사회', '강가·해안가의 움집, 정착 생활, 씨족 중심 부족 사회'],
+                        ['신앙·예술', '사냥의 성공과 풍요 기원 (동굴 벽화, 조각품)', '애니미즘, 샤머니즘, 토테미즘 등 원시 신앙']
+                    ]
+                },
+                {
+                    id: 'cmp-2',
+                    eraId: 'goryeo',
+                    title: '고려의 중앙 정치 기구 vs 조선의 중앙 정치 기구',
+                    headers: ['구분', '고려', '조선'],
+                    rows: [
+                        ['최고 정무 기구', '중서문하성 (문하시중 중심 국정 총괄)', '의정부 (영의정·좌의정·우의정 합의제)'],
+                        ['행정 집행 기구', '상서성 산하 6부 (이·병·호·형·예·공)', '6조 (이·호·예·병·형·공조)'],
+                        ['독자적·특수 기구', '도병마사·식목도감 (귀족 합의 기구), 중추원', '승정원 (왕명 출납), 의금부 (국왕 직속 사법 기구)'],
+                        ['언론·감찰 기구', '어사대 + 중서문하성 낭사 (대간 기능)', '3사 (사헌부·사간원·홍문관, 권력 독점 견제)']
+                    ]
+                },
+                {
+                    id: 'cmp-3',
+                    eraId: 'joseon',
+                    title: '조선 전기 6조 직계제 vs 의정부 서사제',
+                    headers: ['구분', '6조 직계제', '의정부 서사제'],
+                    rows: [
+                        ['업무 보고 경로', '6조 → 국왕 직접 보고 및 명령 하달 (의정부 배제)', '6조 → 의정부 심의·조정 → 국왕 재가'],
+                        ['핵심 목적', '국왕 중심의 강력한 왕권 확립', '왕권과 신권의 조화, 재상의 국정 책임 강화'],
+                        ['대표 시행 국왕', '태종, 세조', '세종']
+                    ]
+                },
+                {
+                    id: 'cmp-4',
+                    eraId: 'opening',
+                    title: '1880년대 개화 정책 반대 운동 vs 개화파의 정변',
+                    headers: ['구분', '위정척사 운동', '갑신정변 (1884)'],
+                    rows: [
+                        ['주도 세력', '보수적 유생층 (이항로, 기정진, 최익현, 이만손)', '급진 개화파 (김옥균, 박영효, 홍영식, 서광범)'],
+                        ['주요 주장', '성리학적 질서 수호, 외세 배척 (왜양일체론, 조선책략 유포 반대)', '청에 대한 사대 관계 청산, 입헌 군주제 지향, 문벌 폐지'],
+                        ['역사적 의의와 한계', '반외세 자주적 성격이 강하나 근대화 흐름에 소극적', '최초의 근대적 정치 개혁 운동이나 민중의 지지를 얻지 못함']
+                    ]
+                },
+                {
+                    id: 'cmp-5',
+                    eraId: 'colonial',
+                    title: '일제의 시기별 식민지 통치 정책 비교',
+                    headers: ['구분', '1910년대 (무단 통치)', '1920년대 (문화 통치)', '1930년대 이후 (민족 말살 통치)'],
+                    rows: [
+                        ['통치 기구·경찰', '헌병 경찰제, 조선 태형령', '보통 경찰제 전환 (실제 경찰 수·비용 급증)', '전시 총동원 체제 구축'],
+                        ['경제 수탈 정책', '토지 조사 사업, 회사령 (허가제)', '산미 증식 계획, 회사령 폐지 (신고제)', '병참 기지화 정책, 국가 총동원법 (공출·징용)'],
+                        ['교육·언론·문화', '언론·출판·집회·결사의 자유 완전 박탈', '조선일보·동아일보 창간 허용 (사전 검열)', '황국 신민 서사, 신사 참배, 창씨개명 강요']
+                    ]
+                },
+                {
+                    id: 'cmp-6',
+                    eraId: 'modern',
+                    title: '3대 민주화 운동의 배경과 결과 비교',
+                    headers: ['구분', '4·19 혁명 (1960)', '5·18 민주화 운동 (1980)', '6월 민주 항쟁 (1987)'],
+                    rows: [
+                        ['발생 배경', '이승만 정부의 장기 집권 시도와 3·15 부정 선거', '신군부의 12·12 사태 및 비상계엄 전국 확대', '박종철 고문치사 사건 및 4·13 호헌 조치'],
+                        ['주요 요구', '부정 선거 규탄, 독재 타도, 민주주의 회복', '비상계엄 철폐, 신군부 퇴진, 민주 정부 수립', '호헌 철폐, 독재 타도, 대통령 직선제 개헌'],
+                        ['역사적 결과', '이승만 대통령 하야, 내각 책임제 개헌', '유네스코 세계기록유산 등재, 1980년대 민주화 운동의 원동력', '6·29 민주화 선언, 5년 단임 대통령 직선제 개헌']
+                    ]
+                }
+            ],
+
+            timeline: [
+                { year: 'BC 2333', eraId: 'ancient', title: '고조선 건국', desc: '단군왕검이 청동기 문화를 바탕으로 우리 역사 최초의 국가 고조선 건국' },
+                { year: '372', eraId: 'ancient', title: '고구려 소수림왕 불교 공인·태학 설립', desc: '중앙 집권 체제 강화를 위한 사상·교육 제도 정비' },
+                { year: '676', eraId: 'ancient', title: '신라의 삼국 통일 완수', desc: '기벌포 전투에서 당군을 격퇴하고 대동강~원산만 이남 통일 달성' },
+                { year: '918', eraId: 'goryeo', title: '고려 건국', desc: '왕건이 궁예를 몰아내고 송악을 도읍으로 고려 건국' },
+                { year: '958', eraId: 'goryeo', title: '고려 광종 과거제 시행', desc: '쌍기의 건의를 수용하여 유교적 소양을 갖춘 관리를 선발하고 왕권 강화' },
+                { year: '1170', eraId: 'goryeo', title: '무신 정변 발발', desc: '정중부·이의방 등 무신들이 정변을 일으켜 약 100년간의 무신 집권기 시작' },
+                { year: '1392', eraId: 'joseon', title: '조선 건국', desc: '이성계와 신진 사대부가 역성혁명을 통해 한양을 도읍으로 조선 건국' },
+                { year: '1443', eraId: 'joseon', title: '훈민정음 창제', desc: '세종이 백성을 위한 독자적 문자 훈민정음을 창제 (1446년 반포)' },
+                { year: '1592', eraId: 'joseon', title: '임진왜란 발발', desc: '일본의 침략에 맞서 수군과 의병, 조명 연합군의 활약으로 국난 극복' },
+                { year: '1876', eraId: 'opening', title: '강화도 조약 체결', desc: '일본과 체결한 최초의 근대적 조약이자 불평등 조약으로 문호 개방' },
+                { year: '1894', eraId: 'opening', title: '동학 농민 운동 및 제1차 갑오개혁', desc: '반봉건·반외세 농민 운동 전개 및 군국기무처 중심의 근대적 제도 개혁' },
+                { year: '1897', eraId: 'opening', title: '대한제국 수립', desc: '고종이 황제로 즉위하고 구본신참 원칙의 광무개혁 추진' },
+                { year: '1905', eraId: 'opening', title: '을사늑약 강제 체결', desc: '대한제국의 외교권 박탈 및 통감부 설치, 을사의병 봉기' },
+                { year: '1919', eraId: 'colonial', title: '3·1 운동 및 대한민국 임시 정부 수립', desc: '거족적 독립 만세 운동 전개 및 상하이에서 민주 공화제 임시 정부 수립' },
+                { year: '1927', eraId: 'colonial', title: '신간회 창립', desc: '비타협적 민족주의자와 사회주의자가 연대한 최대 규모의 민족 유일당 단체' },
+                { year: '1945', eraId: 'modern', title: '8·15 광복', desc: '일제 식민 지배로부터 해방, 38도선 분단과 미·소 군정 시작' },
+                { year: '1948', eraId: 'modern', title: '5·10 총선거 및 대한민국 정부 수립', desc: '제헌 헌법 공포 후 1948년 8월 15일 대한민국 정부 공식 수립' },
+                { year: '1987', eraId: 'modern', title: '6월 민주 항쟁', desc: '시민과 학생의 저항으로 6·29 민주화 선언과 대통령 직선제 개헌 쟁취' }
+            ],
+
+            flashcards: [
+                { id: 'fc-1', eraId: 'ancient', front: '비파형 동검, 미송리식 토기, 고인돌이 대표 유물인 시대는?', back: '청동기 시대 (고조선의 세력 범위와 일치)' },
+                { id: 'fc-2', eraId: 'ancient', front: '불교 공인, 태학 설립, 율령 반포를 단행한 고구려 국왕은?', back: '소수림왕' },
+                { id: 'fc-3', eraId: 'ancient', front: '대조영이 건국하여 전성기에 해동성국이라 불린 국가는?', back: '발해' },
+                { id: 'fc-4', eraId: 'goryeo', front: '고려 광종이 불법으로 노비가 된 양인을 해방하기 위해 실시한 제도는?', back: '노비안검법' },
+                { id: 'fc-5', eraId: 'goryeo', front: '고려 성종 때 유교 정치 이념 확립을 건의한 최승로의 상소문은?', back: '시무 28조' },
+                { id: 'fc-6', eraId: 'goryeo', front: '공민왕이 권문세족의 불법 점유 토지와 노비를 환원하기 위해 설치한 기구는?', back: '전민변정도감 (신돈 등용)' },
+                { id: 'fc-7', eraId: 'joseon', front: '조선 성종 때 완성·반포된 유교적 통치 규범의 기본 법전은?', back: '경국대전' },
+                { id: 'fc-8', eraId: 'joseon', front: '토산물을 쌀·베·동전으로 납부하게 하여 공인의 성장을 가져온 제도는?', back: '대동법' },
+                { id: 'fc-9', eraId: 'joseon', front: '영조가 백성의 군포 부담을 1년 2필에서 1필로 줄여준 제도는?', back: '균역법' },
+                { id: 'fc-10', eraId: 'opening', front: '일본과 체결한 최초의 근대적 조약이자 불평등 조약은?', back: '강화도 조약 (조일 수호 조규, 1876)' },
+                { id: 'fc-11', eraId: 'opening', front: '독립협회가 종로에서 개최한 근대적 민중 집회는?', back: '만민공동회' },
+                { id: 'fc-12', eraId: 'opening', front: '1905년 일제가 대한제국의 외교권을 박탈하기 위해 강제한 조약은?', back: '을사늑약' },
+                { id: 'fc-13', eraId: 'colonial', front: '대한민국 임시 정부가 국내와 연락하기 위해 운영한 비밀 행정 조직은?', back: '연통제와 교통국' },
+                { id: 'fc-14', eraId: 'colonial', front: '1920년 김좌진의 북로군정서군 등이 일본군을 대파한 전투는?', back: '청산리 대첩' },
+                { id: 'fc-15', eraId: 'colonial', front: '1940년 충칭에서 창설된 대한민국 임시 정부의 정규군은?', back: '한국광복군' },
+                { id: 'fc-16', eraId: 'modern', front: '1948년 제헌 국회의원을 선출하기 위해 실시된 최초의 민주적 총선거는?', back: '5·10 총선거' },
+                { id: 'fc-17', eraId: 'modern', front: '1960년 3·15 부정 선거에 항거해 이승만 대통령의 하야를 이끌어낸 혁명은?', back: '4·19 혁명' },
+                { id: 'fc-18', eraId: 'modern', front: '1987년 대통령 직선제 개헌을 이끌어낸 전국적 민주화 운동은?', back: '6월 민주 항쟁' }
+            ],
+
+            quizzes: [
+                // O/X 퀴즈 (12문항)
+                {
+                    id: 'ox-1', type: 'ox', eraId: 'ancient', isRealExam: false,
+                    question: '신석기 시대에는 농경과 목축이 시작되면서 사람들이 움집을 짓고 정착 생활을 하였다.',
+                    answer: 'O',
+                    explanation: '신석기 시대에는 간석기와 빗살무늬 토기를 사용하며 농경과 목축을 시작해 정착 생활을 영위하였습니다.'
+                },
+                {
+                    id: 'ox-2', type: 'ox', eraId: 'ancient', isRealExam: true,
+                    question: '고구려 장수왕은 국내성에서 평양으로 도읍을 옮기고 적극적인 남진 정책을 추진하였다.',
+                    answer: 'O',
+                    explanation: '장수왕은 427년 평양으로 천도한 뒤 남진 정책을 펼쳐 백제의 수도 한성을 함락하고 한강 유역을 차지했습니다.'
+                },
+                {
+                    id: 'ox-3', type: 'ox', eraId: 'goryeo', isRealExam: true,
+                    question: '고려 광종은 노비안검법을 실시하여 호족의 경제적·군사적 기반을 약화시켰다.',
+                    answer: 'O',
+                    explanation: '광종은 불법적으로 노비가 된 양인을 해방하는 노비안검법을 시행해 호족 세력을 억누르고 국가 재정 기반을 확대했습니다.'
+                },
+                {
+                    id: 'ox-4', type: 'ox', eraId: 'goryeo', isRealExam: false,
+                    question: '고려의 도병마사와 식목도감은 당나라의 3성 6부 제도를 그대로 모방하여 설치한 기구이다.',
+                    answer: 'X',
+                    explanation: '도병마사와 식목도감은 중서문하성의 재신과 중추원의 추밀이 모여 국가 중대사를 논의한 고려만의 독자적인 귀족 회의 기구입니다.'
+                },
+                {
+                    id: 'ox-5', type: 'ox', eraId: 'joseon', isRealExam: true,
+                    question: '조선 세종은 6조가 의정부를 거치지 않고 국왕에게 직접 업무를 보고하는 6조 직계제를 시행하였다.',
+                    answer: 'X',
+                    explanation: '6조 직계제를 시행한 왕은 태종과 세조입니다. 세종은 왕권과 신권의 조화를 위해 의정부 서사제를 시행하였습니다.'
+                },
+                {
+                    id: 'ox-6', type: 'ox', eraId: 'joseon', isRealExam: true,
+                    question: '대동법의 시행으로 관청에 필요한 물품을 조달하는 공인이 등장하면서 상품 화폐 경제가 발달하였다.',
+                    answer: 'O',
+                    explanation: '대동법은 특산물(공물) 대신 토지 결수에 따라 쌀·베·동전으로 납부하게 한 제도로, 공인의 활동을 촉진해 상품 화폐 경제를 발달시켰습니다.'
+                },
+                {
+                    id: 'ox-7', type: 'ox', eraId: 'opening', isRealExam: true,
+                    question: '강화도 조약에는 조선의 해안 측량권과 일본인의 영사 재판권을 인정하는 불평등한 조항이 포함되었다.',
+                    answer: 'O',
+                    explanation: '1876년 체결된 강화도 조약(조일 수호 조규)은 해안 측량권과 치외법권(영사 재판권)을 규정한 불평등 조약이었습니다.'
+                },
+                {
+                    id: 'ox-8', type: 'ox', eraId: 'opening', isRealExam: false,
+                    question: '동학 농민군은 전주화약을 체결한 이후 지방 행정 개혁 기구인 군국기무처를 설치하였다.',
+                    answer: 'X',
+                    explanation: '동학 농민군이 전주화약 이후 전라도 각지에 설치한 자치 개혁 기구는 집강소입니다. 군국기무처는 제1차 갑오개혁을 추진한 정부 기구입니다.'
+                },
+                {
+                    id: 'ox-9', type: 'ox', eraId: 'colonial', isRealExam: true,
+                    question: '일제는 1920년대 문화 통치를 표방하면서 보통 경찰제로 전환하였으나 실제 경찰 인원과 예산은 크게 늘렸다.',
+                    answer: 'O',
+                    explanation: '1920년대 문화 통치는 3·1 운동 이후 한국인을 분열시키고 통치하기 위한 기만책으로, 경찰서와 경찰 인원은 오히려 대폭 증원되었습니다.'
+                },
+                {
+                    id: 'ox-10', type: 'ox', eraId: 'colonial', isRealExam: true,
+                    question: '신간회는 비타협적 민족주의 진영과 사회주의 진영이 연대하여 결성한 민족 유일당 단체이다.',
+                    answer: 'O',
+                    explanation: '1927년 창립된 신간회는 정우회 선언 등을 배경으로 비타협적 민족주의자와 사회주의자가 힘을 합쳐 결성한 최대 규모의 항일 단체입니다.'
+                },
+                {
+                    id: 'ox-11', type: 'ox', eraId: 'modern', isRealExam: false,
+                    question: '1948년 5·10 총선거는 남북한 전역에서 동시에 실시된 최초의 민주적 총선거였다.',
+                    answer: 'X',
+                    explanation: '소련과 북한의 유엔 한국 임시 위원단 입북 거부로 인해 유엔 소총회 결의에 따라 선거가 가능한 지역(남한)에서만 실시되었습니다.'
+                },
+                {
+                    id: 'ox-12', type: 'ox', eraId: 'modern', isRealExam: true,
+                    question: '1987년 6월 민주 항쟁의 결과 5년 단임의 대통령 직선제 개헌이 이루어졌다.',
+                    answer: 'O',
+                    explanation: '6월 민주 항쟁으로 전두환 정부가 6·29 민주화 선언을 발표하면서 대통령 직선제를 핵심으로 하는 9차 개헌이 성사되었습니다.'
+                },
+
+                // 5지선다형 실전 문제 (12문항)
+                {
+                    id: 'mc-1', type: 'multi', eraId: 'ancient', isRealExam: true,
+                    question: '밑줄 친 \'이 시대\'의 생활 모습으로 옳은 것은?',
+                    passage: '이 시대의 대표적인 유물로는 비파형 동검과 거친무늬 거울, 미송리식 토기가 있다. 또한 지배층의 권력을 상징하는 거대한 무덤인 고인돌이 축조되었다.',
+                    options: [
+                        '빗살무늬 토기를 제작하여 식량을 저장하였다.',
+                        '주로 동굴이나 강가의 막집에서 거주하였다.',
+                        '사유 재산과 계급이 발생하고 군장이 출현하였다.',
+                        '철제 농기구를 보급하여 농업 생산력을 높였다.',
+                        '불교를 공인하고 율령을 반포하여 체제를 정비하였다.'
+                    ],
+                    answer: 2,
+                    explanation: '제시문의 비파형 동검, 미송리식 토기, 고인돌은 청동기 시대의 대표 유물입니다. 청동기 시대에는 사유 재산과 계급이 발생하고 군장이 등장했습니다.'
+                },
+                {
+                    id: 'mc-2', type: 'multi', eraId: 'ancient', isRealExam: true,
+                    question: '다음 정책을 추진한 국왕에 대한 설명으로 옳은 것은?',
+                    passage: '왕이 즉위하여 율령을 반포하고, 전진에서 온 순도를 통해 불교를 공인하였다. 또한 귀족 자제들을 교육하기 위해 수도에 태학을 설립하였다.',
+                    options: [
+                        '평양으로 도읍을 옮겼다.',
+                        '한강 유역을 장악하고 순수비를 세웠다.',
+                        '사비로 천도하고 국호를 남부여로 고쳤다.',
+                        '고구려의 중앙 집권 체제 기틀을 마련하였다.',
+                        '쌍기의 건의를 받아들여 과거제를 시행하였다.'
+                    ],
+                    answer: 3,
+                    explanation: '제시문은 고구려 소수림왕의 업적입니다. 소수림왕은 불교 공인, 태학 설립, 율령 반포를 통해 고구려 중앙 집권 체제의 기틀을 다졌습니다.'
+                },
+                {
+                    id: 'mc-3', type: 'multi', eraId: 'goryeo', isRealExam: true,
+                    question: '다음 건의문이 제출된 시기의 국왕이 추진한 정책으로 옳은 것은?',
+                    passage: '청컨대 외관을 두소서. 태조께서 나라를 통일하신 후 외관을 두고자 하셨으나 초창기라 일이 번거로워 겨를이 없었습니다. 지금 백성들이 지방 토호들의 침탈에 시달리고 있으니 지방관을 파견하소서.',
+                    options: [
+                        '전국에 12목을 설치하고 지방관을 파견하였다.',
+                        '쌍성총관부를 공격하여 영토를 수복하였다.',
+                        '노비안검법을 시행하여 공신 세력을 억압하였다.',
+                        '후삼국을 통일하고 훈요 10조를 남겼다.',
+                        '교정도감을 설치하여 국정을 총괄하였다.'
+                    ],
+                    answer: 0,
+                    explanation: '제시문은 최승로가 고려 성종에게 올린 시무 28조의 일부입니다. 성종은 이를 수용하여 주요 지역에 12목을 설치하고 처음으로 지방관을 파견했습니다.'
+                },
+                {
+                    id: 'mc-4', type: 'multi', eraId: 'goryeo', isRealExam: false,
+                    question: '(가) 기구에 대한 설명으로 옳은 것은?',
+                    passage: '공민왕은 신돈을 판사로 임명하여 ( 가 )을/를 설치하였다. 이 기구는 권문세족이 불법으로 빼앗은 토지를 본래 주인에게 돌려주고, 억울하게 노비가 된 양인을 해방시키는 역할을 수행하였다.',
+                    options: [
+                        '왕명의 출납을 담당한 비서 기구였다.',
+                        '국방 문제를 논의하던 귀족 회의 기구였다.',
+                        '권문세족의 경제적 기반을 약화시키는 데 기여하였다.',
+                        '최충헌이 설치한 무신 정권의 최고 권력 기구였다.',
+                        '유교 경전을 교육하던 고려의 최고 국립 대학이었다.'
+                    ],
+                    answer: 2,
+                    explanation: '(가)는 공민왕이 신돈을 등용해 설치한 전민변정도감입니다. 전민변정도감은 권문세족이 불법으로 점유한 토지와 노비를 환원하여 권문세족의 세력을 약화시켰습니다.'
+                },
+                {
+                    id: 'mc-5', type: 'multi', eraId: 'joseon', isRealExam: true,
+                    question: '다음 가상 일기의 주인공인 국왕의 업적으로 옳은 것은?',
+                    passage: '오늘 6조의 판서들이 의정부를 거치지 않고 나에게 직접 정사를 보고하도록 명하였다. 또한 왕족과 공신들이 사사로이 거느리던 사병을 모두 혁파하여 군권을 하나로 모았다.',
+                    options: [
+                        '집현전을 설치하고 훈민정음을 창제하였다.',
+                        '경국대전을 완성하여 반포하였다.',
+                        '호패법을 실시하여 인구를 파악하고 조세를 확보하였다.',
+                        '규장각을 육성하고 수원 화성을 축조하였다.',
+                        '균역법을 제정하여 백성의 군포 부담을 줄였다.'
+                    ],
+                    answer: 2,
+                    explanation: '6조 직계제를 처음 실시하고 사병을 혁파한 국왕은 조선 태종입니다. 태종은 호패법을 실시해 호구와 인구를 파악하고 국가 재정을 확충했습니다.'
+                },
+                {
+                    id: 'mc-6', type: 'multi', eraId: 'joseon', isRealExam: true,
+                    question: '밑줄 친 \'이 법\'에 대한 설명으로 옳은 것은?',
+                    passage: '방납의 폐단으로 농민들이 고통받자, 집집마다 토산물을 걷던 기존 방식에서 벗어나 토지 결수에 따라 쌀이나 무명, 동전으로 납부하게 하는 이 법이 경기도에서 처음 시행되었다.',
+                    options: [
+                        '풍흉에 따라 전세를 9등급으로 나누어 거두었다.',
+                        '양반에게도 군포를 징수하는 계기가 되었다.',
+                        '관청에 물품을 조달하는 공인의 성장을 촉진하였다.',
+                        '군포 부담을 1년 2필에서 1필로 감면해 주었다.',
+                        '토지 1결당 4두의 전세를 고정하여 징수하였다.'
+                    ],
+                    answer: 2,
+                    explanation: '제시문의 \'이 법\'은 광해군 때 경기도에서 처음 시행되어 숙종 때 전국으로 확대된 대동법입니다. 대동법 시행으로 관수품을 조달하는 공인이 성장했습니다.'
+                },
+                {
+                    id: 'mc-7', type: 'multi', eraId: 'opening', isRealExam: true,
+                    question: '다음 강령을 내세운 민족 운동에 대한 설명으로 옳은 것은?',
+                    passage: '1. 탐관오리의 죄목을 조사하여 엄징할 것\n2. 횡포한 부호들을 엄징할 것\n3. 노비 문서를 불태워 버릴 것\n4. 왜와 간통하는 자는 엄징할 것',
+                    options: [
+                        '군국기무처를 중심으로 추진되었다.',
+                        '고부 농민 봉기를 계기로 확산되었다.',
+                        '만민공동회를 개최하여 민권 운동을 펼쳤다.',
+                        '구본신참의 원칙 아래 광무개혁을 단행하였다.',
+                        '우정총국 개국 축하연을 계기로 일어났다.'
+                    ],
+                    answer: 1,
+                    explanation: '제시문은 동학 농민 운동 당시 집강소에서 실천한 폐정 개혁안의 주요 내용입니다. 동학 농민 운동은 고부 군수 조병갑의 횡포에 맞선 고부 농민 봉기를 계기로 확산되었습니다.'
+                },
+                {
+                    id: 'mc-8', type: 'multi', eraId: 'opening', isRealExam: false,
+                    question: '(가) 단체의 활동으로 옳은 것은?',
+                    passage: '서재필 등은 자주 독립의 의지를 고취하기 위해 영은문 자리에 독립문을 세우고, 한글과 영문으로 된 독립신문을 간행하였으며, ( 가 )을/를 창립하였다.',
+                    options: [
+                        '대한매일신보를 창간하여 국채 보상 운동을 지원하였다.',
+                        '관민공동회를 열어 헌의 6조를 결의하였다.',
+                        '오산 학교와 대성 학교를 설립해 민족 교육을 실시하였다.',
+                        '고종의 밀명을 받아 헤이그에 특사를 파견하였다.',
+                        '개혁 정강 14개조를 발표하고 문벌 폐지를 주장하였다.'
+                    ],
+                    answer: 1,
+                    explanation: '(가)는 독립협회입니다. 독립협회는 정부 대신과 시민이 함께 참여한 관민공동회를 개최하여 헌의 6조를 결의하고 중추원 관제 개편을 추진했습니다.'
+                },
+                {
+                    id: 'mc-9', type: 'multi', eraId: 'colonial', isRealExam: true,
+                    question: '다음 법령이 시행되던 시기의 일제 식민 통치 모습으로 옳은 것은?',
+                    passage: '제1조 본령에서 태형이라 칭하는 것은 수형자의 볼기를 때리는 형벌을 말한다.\n제13조 본령은 조선인에 한하여 이를 적용한다.',
+                    options: [
+                        '헌병이 일반 경찰 업무와 즉결 처분권을 행사하였다.',
+                        '산미 증식 계획이 본격적으로 추진되었다.',
+                        '황국 신민 서사 암송과 창씨개명이 강요되었다.',
+                        '국가 총동원법이 제정되어 인적·물적 자원이 수탈되었다.',
+                        '조선일보와 동아일보의 창간이 허용되었다.'
+                    ],
+                    answer: 0,
+                    explanation: '제시문은 1912년 제정된 조선 태형령입니다. 1910년대 무단 통치 시기에는 헌병 경찰제를 시행하고 한국인에게만 태형을 적용하는 등 강압적 통치를 펼쳤습니다.'
+                },
+                {
+                    id: 'mc-10', type: 'multi', eraId: 'colonial', isRealExam: true,
+                    question: '밑줄 친 \'이 군대\'에 대한 설명으로 옳은 것은?',
+                    passage: '대한민국 임시 정부는 충칭에 정착한 이후 지청천을 총사령관으로 삼아 이 군대를 창설하였다. 이 군대는 태평양 전쟁 발발 직후 대일 선전포고를 발표하고 연합군과 공동 작전을 전개하였다.',
+                    options: [
+                        '봉오동 전투에서 일본군을 격파하였다.',
+                        '쌍성보 전투에서 한중 연합 작전을 펼쳤다.',
+                        '영릉가 전투에서 일본군에 승리하였다.',
+                        '미국 전략 정보국(OSS)과 연계해 국내 진공 작전을 준비하였다.',
+                        '상하이 훙커우 공원 의거를 주도하였다.'
+                    ],
+                    answer: 3,
+                    explanation: '제시문의 \'이 군대\'는 1940년 충칭에서 창설된 대한민국 임시 정부의 정규군인 한국광복군입니다. 한국광복군은 미군 OSS와 함께 국내 진공 작전을 준비했습니다.'
+                },
+                {
+                    id: 'mc-11', type: 'multi', eraId: 'modern', isRealExam: true,
+                    question: '(가) 선거에 대한 설명으로 옳은 것은?',
+                    passage: '유엔 소총회의 결의에 따라 선거가 가능한 지역에서 ( 가 )이/가 실시되었다. 이 선거를 통해 임기 2년의 제헌 국회의원 198명이 선출되었다.',
+                    options: [
+                        '만 21세 이상 국민에게 투표권이 부여된 최초의 민주적 총선거였다.',
+                        '이승만 정부의 3·15 부정 선거에 항거해 다시 실시되었다.',
+                        '박정희 정부가 유신 헌법을 제정한 직후 실시되었다.',
+                        '대통령 직선제 개헌 이후 처음 치러진 대통령 선거였다.',
+                        '남북한 주민이 동시에 참여한 통일 정부 수립 선거였다.'
+                    ],
+                    answer: 0,
+                    explanation: '(가)는 1948년 5·10 총선거입니다. 만 21세 이상 모든 국민에게 보통·평등·직접·비밀 선거권이 부여된 우리나라 최초의 민주적 총선거였습니다.'
+                },
+                {
+                    id: 'mc-12', type: 'multi', eraId: 'modern', isRealExam: true,
+                    question: '다음 선언이 발표된 배경이 된 민주화 운동으로 옳은 것은?',
+                    passage: '국민 여러분, 이제부터 여야 합의하에 조속히 대통령 직선제 개헌을 하고, 새 헌법에 의한 대통령 선거를 통해 1988년 2월 평화적 정부 이양을 실현하도록 하겠습니다.',
+                    options: [
+                        '3·15 부정 선거 규탄 시위에서 비롯된 4·19 혁명',
+                        '한일 협정 체결에 반대한 6·3 시위',
+                        '유신 체제 철폐를 요구한 부마 민주 항쟁',
+                        '신군부의 비상계엄 확대에 맞선 5·18 민주화 운동',
+                        '4·13 호헌 조치 철폐를 외친 6월 민주 항쟁'
+                    ],
+                    answer: 4,
+                    explanation: '제시문은 1987년 6월 민주 항쟁의 결과로 발표된 6·29 민주화 선언의 핵심 내용입니다.'
+                }
+            ]
+        };
+
+        class HistoryApp {
+            constructor() {
+                this.currentView = 'home';
+                this.activeEra = 'all';
+                this.figureTypeFilter = 'all';
+                this.searchQuery = '';
+                this.storageKey = 'csat_korean_history_v2';
+                this.state = this.loadState();
+
+                this.contentEl = document.getElementById('app-content');
+                this.sidebarEl = document.getElementById('sidebar');
+                this.overlayEl = document.getElementById('sidebar-overlay');
+                this.searchInput = document.getElementById('global-search');
+                this.searchClearBtn = document.getElementById('search-clear');
+
+                this.bindEvents();
+                this.updateWrongBadge();
+                this.navigate('home');
+            }
+
+            loadState() {
+                const defaultState = {
+                    completedConcepts: [],
+                    wrongNotes: [],
+                    quizRecords: {} // { [quizId]: { isCorrect: boolean, selected: string|number } }
+                };
+                try {
+                    const saved = localStorage.getItem(this.storageKey);
+                    if (!saved) return defaultState;
+                    const parsed = JSON.parse(saved);
+                    return {
+                        completedConcepts: Array.isArray(parsed.completedConcepts) ? parsed.completedConcepts : [],
+                        wrongNotes: Array.isArray(parsed.wrongNotes) ? parsed.wrongNotes : [],
+                        quizRecords: parsed.quizRecords && typeof parsed.quizRecords === 'object' ? parsed.quizRecords : {}
+                    };
+                } catch (e) {
+                    return defaultState;
+                }
+            }
+
+            saveState() {
+                try {
+                    localStorage.setItem(this.storageKey, JSON.stringify(this.state));
+                } catch (e) {
+                    // 스토리지 제한 환경 무시
+                }
+                this.updateWrongBadge();
+            }
+
+            bindEvents() {
+                document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                    this.sidebarEl.classList.toggle('open');
+                    this.overlayEl.classList.toggle('open');
+                });
+
+                this.overlayEl.addEventListener('click', () => {
+                    this.closeMobileMenu();
+                });
+
+                this.searchInput.addEventListener('input', (e) => {
+                    this.searchQuery = e.target.value.trim();
+                    this.searchClearBtn.style.display = this.searchQuery ? 'block' : 'none';
+                    if (this.searchQuery) {
+                        this.renderSearchResults();
+                    } else {
+                        this.navigate(this.currentView);
+                    }
+                });
+
+                this.searchClearBtn.addEventListener('click', () => {
+                    this.searchInput.value = '';
+                    this.searchQuery = '';
+                    this.searchClearBtn.style.display = 'none';
+                    this.navigate(this.currentView);
+                });
+            }
+
+            closeMobileMenu() {
+                this.sidebarEl.classList.remove('open');
+                this.overlayEl.classList.remove('open');
+            }
+
+            updateWrongBadge() {
+                const badge = document.getElementById('wrong-count-badge');
+                if (badge) {
+                    badge.textContent = this.state.wrongNotes.length;
+                }
+            }
+
+            getEraInfo(eraId) {
+                return HISTORY_DB.eras.find(e => e.id === eraId) || { id: 'all', name: '전체', color: 'var(--navy-800)' };
+            }
+
+            setEraFilter(eraId) {
+                this.activeEra = eraId;
+                this.renderCurrentView();
+            }
+
+            setFigureTypeFilter(type) {
+                this.figureTypeFilter = type;
+                this.renderFigures();
+            }
+
+            renderEraFilterBar() {
+                let html = `<div class="filter-bar">
+                    <button class="filter-btn ${this.activeEra === 'all' ? 'active' : ''}" onclick="app.setEraFilter('all')">전체 시대</button>`;
+                HISTORY_DB.eras.forEach(era => {
+                    html += `<button class="filter-btn ${this.activeEra === era.id ? 'active' : ''}" onclick="app.setEraFilter('${era.id}')">${era.name}</button>`;
+                });
+                html += `</div>`;
+                return html;
+            }
+
+            navigate(view) {
+                this.currentView = view;
+                this.activeEra = 'all';
+                this.figureTypeFilter = 'all';
+
+                if (this.searchQuery) {
+                    this.searchInput.value = '';
+                    this.searchQuery = '';
+                    this.searchClearBtn.style.display = 'none';
+                }
+
+                document.querySelectorAll('.nav-item').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.view === view);
+                });
+
+                this.closeMobileMenu();
+                window.scrollTo(0, 0);
+                this.renderCurrentView();
+            }
+
+            renderCurrentView() {
+                switch (this.currentView) {
+                    case 'home': this.renderHome(); break;
+                    case 'concepts': this.renderConcepts(); break;
+                    case 'figures': this.renderFigures(); break;
+                    case 'compare': this.renderCompare(); break;
+                    case 'timeline': this.renderTimeline(); break;
+                    case 'flashcards': this.renderFlashcards(); break;
+                    case 'quiz-ox': this.renderQuizList('ox'); break;
+                    case 'quiz-multi': this.renderQuizList('multi'); break;
+                    case 'wrong-note': this.renderWrongNote(); break;
+                    case 'stats': this.renderStats(); break;
+                    default: this.renderHome();
+                }
+            }
+
+            renderHome() {
+                const totalConcepts = HISTORY_DB.concepts.length;
+                const doneConcepts = this.state.completedConcepts.length;
+                const conceptPct = Math.round((doneConcepts / totalConcepts) * 100);
+
+                const recordValues = Object.values(this.state.quizRecords);
+                const solvedCount = recordValues.length;
+                const correctCount = recordValues.filter(r => r.isCorrect).length;
+                const accuracyPct = solvedCount === 0 ? 0 : Math.round((correctCount / solvedCount) * 100);
+
+                this.contentEl.innerHTML = `
+                    <div class="hero-banner">
+                        <h1>2022 개정 교육과정 수능 한국사 올인원</h1>
+                        <p>선사 시대부터 현대까지 핵심 개념, 인과관계, 비교 학습, 연표, 기출·예상 문제 풀이를 한 곳에서 완성하세요.</p>
+                        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                            <button class="btn" style="background:var(--blue-accent); color:var(--white);" onclick="app.navigate('concepts')">개념 학습 시작</button>
+                            <button class="btn" style="background:rgba(255,255,255,0.14); color:var(--white); border-color:rgba(255,255,255,0.3);" onclick="app.navigate('quiz-multi')">실전 5지선다 풀기</button>
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="stat-card">
+                            <div class="stat-label">개념 학습 진도율</div>
+                            <div class="stat-value">${doneConcepts} / ${totalConcepts} <span style="font-size:1rem; color:var(--blue-accent);">(${conceptPct}%)</span></div>
+                            <div class="progress-bar-wrap">
+                                <div class="progress-bar-fill" style="width:${conceptPct}%;"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">실전 문제 정답률</div>
+                            <div class="stat-value">${accuracyPct}% <span style="font-size:0.95rem; font-weight:500; color:var(--text-muted);">(${correctCount}/${solvedCount}문항)</span></div>
+                            <div class="progress-bar-wrap">
+                                <div class="progress-bar-fill" style="width:${accuracyPct}%; background:var(--success);"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">복습 필요 오답 문항</div>
+                            <div class="stat-value" style="color:${this.state.wrongNotes.length > 0 ? 'var(--danger)' : 'var(--navy-900)'};">${this.state.wrongNotes.length}문항</div>
+                            <div style="margin-top:0.45rem;">
+                                <button class="btn btn-outline" style="padding:0.3rem 0.7rem; font-size:0.8rem;" onclick="app.navigate('wrong-note')">오답 노트 바로가기 →</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">시대별 빠른 학습 이동</div>
+                        <div class="grid-3" style="margin-bottom:0;">
+                            ${HISTORY_DB.eras.map(era => {
+                                const eraConcepts = HISTORY_DB.concepts.filter(c => c.eraId === era.id);
+                                const eraQuizzes = HISTORY_DB.quizzes.filter(q => q.eraId === era.id);
+                                return `
+                                    <div style="border:1px solid var(--border-color); border-top:4px solid ${era.color}; border-radius:6px; padding:1rem; background:#f8fafc;">
+                                        <div style="font-weight:700; font-size:1.05rem; margin-bottom:0.35rem;">${era.name}</div>
+                                        <div style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.8rem;">
+                                            핵심 개념 ${eraConcepts.length}개 · 실전 문항 ${eraQuizzes.length}개
+                                        </div>
+                                        <button class="btn btn-outline" style="width:100%; font-size:0.84rem;" onclick="app.goToEraConcept('${era.id}')">단원 학습하기</button>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            goToEraConcept(eraId) {
+                this.navigate('concepts');
+                this.setEraFilter(eraId);
+            }
+
+            toggleConceptComplete(conceptId) {
+                const idx = this.state.completedConcepts.indexOf(conceptId);
+                if (idx === -1) {
+                    this.state.completedConcepts.push(conceptId);
+                } else {
+                    this.state.completedConcepts.splice(idx, 1);
+                }
+                this.saveState();
+                this.renderConcepts();
+            }
+
+            renderConcepts() {
+                const list = this.activeEra === 'all'
+                    ? HISTORY_DB.concepts
+                    : HISTORY_DB.concepts.filter(c => c.eraId === this.activeEra);
+
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">시대별 전체 개념 정리</h2>
+                        <p class="page-desc">2022 개정 교육과정 핵심 개념과 사건 간 인과관계를 구조화하여 정리했습니다.</p>
+                    </div>
+                    ${this.renderEraFilterBar()}
+                `;
+
+                list.forEach(item => {
+                    const era = this.getEraInfo(item.eraId);
+                    const isDone = this.state.completedConcepts.includes(item.id);
+                    html += `
+                        <div class="card" style="border-left: 5px solid ${era.color};">
+                            <div class="card-top">
+                                <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                <button class="btn ${isDone ? 'btn-completed' : 'btn-outline'}" style="padding:0.35rem 0.75rem; font-size:0.82rem;" onclick="app.toggleConceptComplete('${item.id}')">
+                                    ${isDone ? '✓ 학습 완료됨' : '학습 완료 체크'}
+                                </button>
+                            </div>
+                            <div class="card-title">${item.title}</div>
+                            <ul class="concept-list">
+                                ${item.points.map(pt => `<li>${pt}</li>`).join('')}
+                            </ul>
+                            <div class="cause-box">
+                                <strong>인과관계 핵심 흐름:</strong> ${item.causeEffect}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                this.contentEl.innerHTML = html;
+            }
+
+            renderFigures() {
+                let list = this.activeEra === 'all'
+                    ? HISTORY_DB.figures
+                    : HISTORY_DB.figures.filter(f => f.eraId === this.activeEra);
+
+                if (this.figureTypeFilter !== 'all') {
+                    list = list.filter(f => f.category === this.figureTypeFilter);
+                }
+
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">주요 사건 및 인물 정리</h2>
+                        <p class="page-desc">수능 한국사 사료 제시문에 자주 등장하는 핵심 인물과 역사적 사건을 정리했습니다.</p>
+                    </div>
+                    ${this.renderEraFilterBar()}
+                    <div class="filter-bar" style="margin-top:-0.75rem;">
+                        <button class="filter-btn ${this.figureTypeFilter === 'all' ? 'active' : ''}" onclick="app.setFigureTypeFilter('all')">전체 유형</button>
+                        <button class="filter-btn ${this.figureTypeFilter === '인물' ? 'active' : ''}" onclick="app.setFigureTypeFilter('인물')">핵심 인물</button>
+                        <button class="filter-btn ${this.figureTypeFilter === '사건' ? 'active' : ''}" onclick="app.setFigureTypeFilter('사건')">주요 사건</button>
+                    </div>
+                    <div class="grid-2">
+                `;
+
+                list.forEach(fig => {
+                    const era = this.getEraInfo(fig.eraId);
+                    html += `
+                        <div class="card" style="margin-bottom:0; border-top:4px solid ${era.color};">
+                            <div class="card-top">
+                                <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                <span class="type-badge">${fig.category}</span>
+                            </div>
+                            <div class="card-title">${fig.name}</div>
+                            <p style="font-size:0.93rem; color:var(--text-secondary);">${fig.summary}</p>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                this.contentEl.innerHTML = html;
+            }
+
+            renderCompare() {
+                const list = this.activeEra === 'all'
+                    ? HISTORY_DB.comparisons
+                    : HISTORY_DB.comparisons.filter(c => c.eraId === this.activeEra);
+
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">시대별 비교 학습</h2>
+                        <p class="page-desc">시험에서 혼동하기 쉬운 시대·제도·운동의 공통점과 차이점을 한눈에 비교합니다.</p>
+                    </div>
+                    ${this.renderEraFilterBar()}
+                `;
+
+                list.forEach(cmp => {
+                    const era = this.getEraInfo(cmp.eraId);
+                    html += `
+                        <div class="card">
+                            <div class="card-top">
+                                <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                            </div>
+                            <div class="card-title">${cmp.title}</div>
+                            <div class="table-wrap">
+                                <table class="comp-table">
+                                    <thead>
+                                        <tr>
+                                            ${cmp.headers.map(h => `<th>${h}</th>`).join('')}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${cmp.rows.map(row => `
+                                            <tr>
+                                                ${row.map((cell, idx) => idx === 0 ? `<td><strong>${cell}</strong></td>` : `<td>${cell}</td>`).join('')}
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                this.contentEl.innerHTML = html;
+            }
+
+            renderTimeline() {
+                const list = this.activeEra === 'all'
+                    ? HISTORY_DB.timeline
+                    : HISTORY_DB.timeline.filter(t => t.eraId === this.activeEra);
+
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">전체 역사 연표</h2>
+                        <p class="page-desc">고조선 건국부터 현대 민주화까지 연대기 순으로 사건의 선후 관계를 파악하세요.</p>
+                    </div>
+                    ${this.renderEraFilterBar()}
+                    <div class="timeline-container">
+                `;
+
+                list.forEach(item => {
+                    const era = this.getEraInfo(item.eraId);
+                    html += `
+                        <div class="timeline-item">
+                            <div class="timeline-dot" style="background-color:${era.color};"></div>
+                            <div class="card" style="margin-bottom:0; padding:1.1rem 1.3rem;">
+                                <div class="card-top" style="margin-bottom:0.35rem;">
+                                    <span class="timeline-year">${item.year}</span>
+                                    <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                </div>
+                                <div style="font-weight:700; font-size:1.05rem; margin-bottom:0.25rem;">${item.title}</div>
+                                <div style="font-size:0.9rem; color:var(--text-secondary);">${item.desc}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                this.contentEl.innerHTML = html;
+            }
+
+            renderFlashcards() {
+                const list = this.activeEra === 'all'
+                    ? HISTORY_DB.flashcards
+                    : HISTORY_DB.flashcards.filter(f => f.eraId === this.activeEra);
+
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">핵심 암기 카드</h2>
+                        <p class="page-desc">카드를 클릭하면 정답과 핵심 키워드를 확인할 수 있습니다.</p>
+                    </div>
+                    ${this.renderEraFilterBar()}
+                    <div class="flashcard-grid">
+                `;
+
+                list.forEach(fc => {
+                    const era = this.getEraInfo(fc.eraId);
+                    html += `
+                        <div class="flashcard" data-front="${fc.front.replace(/"/g, '&quot;')}" data-back="${fc.back.replace(/"/g, '&quot;')}" onclick="app.toggleFlashcard(this)">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                <span class="fc-side" style="font-size:0.75rem; font-weight:700;">질문</span>
+                            </div>
+                            <div class="flashcard-body">${fc.front}</div>
+                            <div class="flashcard-hint">클릭하여 정답 확인</div>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                this.contentEl.innerHTML = html;
+            }
+
+            toggleFlashcard(el) {
+                const isRevealed = el.classList.toggle('revealed');
+                const bodyEl = el.querySelector('.flashcard-body');
+                const sideEl = el.querySelector('.fc-side');
+                const hintEl = el.querySelector('.flashcard-hint');
+
+                if (isRevealed) {
+                    bodyEl.textContent = el.dataset.back;
+                    sideEl.textContent = '정답';
+                    hintEl.textContent = '클릭하여 질문으로 돌아가기';
+                } else {
+                    bodyEl.textContent = el.dataset.front;
+                    sideEl.textContent = '질문';
+                    hintEl.textContent = '클릭하여 정답 확인';
+                }
+            }
+
+            renderQuizList(type) {
+                let list = HISTORY_DB.quizzes.filter(q => q.type === type);
+                if (this.activeEra !== 'all') {
+                    list = list.filter(q => q.eraId === this.activeEra);
+                }
+
+                const title = type === 'ox' ? 'O/X 개념 퀴즈' : '5지선다형 실전 풀이';
+                const desc = type === 'ox'
+                    ? '핵심 개념의 정오를 빠르게 판별하여 개념 구멍을 점검하세요. 틀린 문항은 오답 노트에 자동 저장됩니다.'
+                    : '사료 제시문과 선지를 분석하여 실전 감각을 기르세요. 오답은 오답 노트에 자동 등록됩니다.';
+
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">${title}</h2>
+                        <p class="page-desc">${desc}</p>
+                    </div>
+                    ${this.renderEraFilterBar()}
+                `;
+
+                list.forEach((q, idx) => {
+                    html += this.buildQuizCardHTML(q, idx + 1);
+                });
+
+                this.contentEl.innerHTML = html;
+            }
+
+            buildQuizCardHTML(q, num) {
+                const era = this.getEraInfo(q.eraId);
+                const record = this.state.quizRecords[q.id];
+                const isAnswered = Boolean(record);
+                const circleNums = ['①', '②', '③', '④', '⑤'];
+
+                let optionsHTML = '';
+                if (q.type === 'ox') {
+                    optionsHTML = `<div class="ox-group">
+                        ${['O', 'X'].map(val => {
+                            let cls = 'option-btn';
+                            if (isAnswered) {
+                                if (val === q.answer) cls += ' correct';
+                                else if (val === record.selected && !record.isCorrect) cls += ' wrong';
+                            }
+                            return `<button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="app.submitAnswer('${q.id}', '${val}')">${val === 'O' ? 'O (맞다)' : 'X (틀리다)'}</button>`;
+                        }).join('')}
+                    </div>`;
+                } else {
+                    optionsHTML = `<div class="options-list">
+                        ${q.options.map((opt, idx) => {
+                            let cls = 'option-btn';
+                            if (isAnswered) {
+                                if (idx === q.answer) cls += ' correct';
+                                else if (idx === record.selected && !record.isCorrect) cls += ' wrong';
+                            }
+                            return `<button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="app.submitAnswer('${q.id}', ${idx})">${circleNums[idx]} ${opt}</button>`;
+                        }).join('')}
+                    </div>`;
+                }
+
+                let expClass = 'explanation-box';
+                let expText = '';
+                if (isAnswered) {
+                    expClass += record.isCorrect ? ' show correct' : ' show wrong';
+                    expText = `<strong>${record.isCorrect ? '정답입니다.' : '오답입니다.'}</strong> ${q.explanation}`;
+                }
+
+                return `
+                    <div class="card" id="card-${q.id}">
+                        <div class="card-top">
+                            <div>
+                                <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                <span class="type-badge ${q.isRealExam ? 'real-exam' : ''}" style="margin-left:0.35rem;">
+                                    ${q.isRealExam ? '수능·평가원 기출 응용' : '자체 제작 문항'}
+                                </span>
+                            </div>
+                            ${isAnswered ? `<button class="btn btn-outline" style="padding:0.25rem 0.65rem; font-size:0.8rem;" onclick="app.retrySingleQuiz('${q.id}')">다시 풀기</button>` : ''}
+                        </div>
+                        <div style="font-weight:700; font-size:1.03rem; margin-top:0.4rem;">문항 ${num}. ${q.question}</div>
+                        ${q.passage ? `<div class="quiz-passage">${q.passage}</div>` : ''}
+                        ${optionsHTML}
+                        <div class="${expClass}">${expText}</div>
+                    </div>
+                `;
+            }
+
+            submitAnswer(quizId, selected) {
+                const quiz = HISTORY_DB.quizzes.find(q => q.id === quizId);
+                if (!quiz) return;
+
+                const isCorrect = quiz.answer === selected;
+                this.state.quizRecords[quizId] = { isCorrect, selected };
+
+                if (!isCorrect) {
+                    if (!this.state.wrongNotes.includes(quizId)) {
+                        this.state.wrongNotes.push(quizId);
+                    }
+                }
+
+                this.saveState();
+                this.renderCurrentView();
+            }
+
+            retrySingleQuiz(quizId) {
+                delete this.state.quizRecords[quizId];
+                this.saveState();
+                this.renderCurrentView();
+            }
+
+            removeFromWrongNote(quizId) {
+                this.state.wrongNotes = this.state.wrongNotes.filter(id => id !== quizId);
+                this.saveState();
+                this.renderWrongNote();
+            }
+
+            renderWrongNote() {
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">오답 노트</h2>
+                        <p class="page-desc">풀이 과정에서 틀렸던 문항이 자동으로 모아집니다. 완벽히 이해한 문항은 목록에서 제외할 수 있습니다.</p>
+                    </div>
+                `;
+
+                if (this.state.wrongNotes.length === 0) {
+                    html += `
+                        <div class="card" style="text-align:center; padding:3rem 1.5rem;">
+                            <div style="font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">현재 오답 노트에 저장된 문항이 없습니다.</div>
+                            <p style="color:var(--text-secondary); margin-bottom:1.25rem;">O/X 퀴즈나 5지선다형 실전 문제를 풀면 틀린 문항이 이곳에 기록됩니다.</p>
+                            <button class="btn btn-primary" onclick="app.navigate('quiz-multi')">실전 문제 풀러 가기</button>
+                        </div>
+                    `;
+                    this.contentEl.innerHTML = html;
+                    return;
+                }
+
+                const wrongQuizzes = HISTORY_DB.quizzes.filter(q => this.state.wrongNotes.includes(q.id));
+                const circleNums = ['①', '②', '③', '④', '⑤'];
+
+                wrongQuizzes.forEach((q, idx) => {
+                    const era = this.getEraInfo(q.eraId);
+                    const answerLabel = q.type === 'ox' ? q.answer : `${circleNums[q.answer]} ${q.options[q.answer]}`;
+
+                    html += `
+                        <div class="card" style="border-left: 5px solid var(--danger);">
+                            <div class="card-top">
+                                <div>
+                                    <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                    <span class="type-badge" style="margin-left:0.35rem;">${q.type === 'ox' ? 'O/X 퀴즈' : '5지선다형'}</span>
+                                </div>
+                                <button class="btn btn-outline" style="padding:0.3rem 0.7rem; font-size:0.82rem;" onclick="app.removeFromWrongNote('${q.id}')">복습 완료 (삭제)</button>
+                            </div>
+                            <div style="font-weight:700; font-size:1.02rem; margin:0.4rem 0;">${idx + 1}. ${q.question}</div>
+                            ${q.passage ? `<div class="quiz-passage">${q.passage}</div>` : ''}
+                            <div style="background:var(--success-bg); color:#14532d; padding:0.85rem 1rem; border-radius:6px; margin-top:0.75rem; font-size:0.92rem;">
+                                <strong>정답:</strong> ${answerLabel}<br>
+                                <div style="margin-top:0.35rem;"><strong>해설:</strong> ${q.explanation}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                this.contentEl.innerHTML = html;
+            }
+
+            renderStats() {
+                const totalConcepts = HISTORY_DB.concepts.length;
+                const doneConcepts = this.state.completedConcepts.length;
+                const conceptPct = Math.round((doneConcepts / totalConcepts) * 100);
+
+                const totalQuizzes = HISTORY_DB.quizzes.length;
+                const records = Object.values(this.state.quizRecords);
+                const attempted = records.length;
+                const correct = records.filter(r => r.isCorrect).length;
+                const accuracy = attempted === 0 ? 0 : Math.round((correct / attempted) * 100);
+
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">학습 진도 및 통계</h2>
+                        <p class="page-desc">브라우저 로컬 저장소(localStorage)에 기록된 누적 학습 현황입니다.</p>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="stat-card">
+                            <div class="stat-label">개념 학습 완료</div>
+                            <div class="stat-value">${doneConcepts} / ${totalConcepts}</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">달성률 ${conceptPct}%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">전체 문항 풀이 진도</div>
+                            <div class="stat-value">${attempted} / ${totalQuizzes}</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">정답 ${correct}문항</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">종합 정답률</div>
+                            <div class="stat-value" style="color:var(--blue-accent);">${accuracy}%</div>
+                            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">오답 노트 ${this.state.wrongNotes.length}문항</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">시대별 상세 성취도</div>
+                        <div class="table-wrap">
+                            <table class="comp-table">
+                                <thead>
+                                    <tr>
+                                        <th>시대 구분</th>
+                                        <th>개념 완료</th>
+                                        <th>문항 풀이</th>
+                                        <th>정답률</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${HISTORY_DB.eras.map(era => {
+                                        const eraCons = HISTORY_DB.concepts.filter(c => c.eraId === era.id);
+                                        const eraDone = eraCons.filter(c => this.state.completedConcepts.includes(c.id)).length;
+
+                                        const eraQs = HISTORY_DB.quizzes.filter(q => q.eraId === era.id);
+                                        const eraAttempted = eraQs.filter(q => this.state.quizRecords[q.id]);
+                                        const eraCorrect = eraAttempted.filter(q => this.state.quizRecords[q.id].isCorrect).length;
+                                        const eraRate = eraAttempted.length === 0 ? '-' : `${Math.round((eraCorrect / eraAttempted.length) * 100)}%`;
+
+                                        return `
+                                            <tr>
+                                                <td><span class="era-badge" style="background-color:${era.color};">${era.name}</span></td>
+                                                <td>${eraDone} / ${eraCons.length}개</td>
+                                                <td>${eraAttempted.length} / ${eraQs.length}문항</td>
+                                                <td><strong>${eraRate}</strong></td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card" style="border-color:#fecaca;">
+                        <div class="card-title" style="color:var(--danger);">학습 데이터 초기화</div>
+                        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1rem;">
+                            저장된 개념 완료 체크, 문제 풀이 기록, 오답 노트를 모두 초기화합니다.
+                        </p>
+                        <button class="btn btn-danger" onclick="app.resetAllData()">전체 기록 초기화</button>
+                    </div>
+                `;
+
+                this.contentEl.innerHTML = html;
+            }
+
+            resetAllData() {
+                if (confirm('모든 학습 진도와 오답 노트를 초기화하시겠습니까?')) {
+                    this.state = {
+                        completedConcepts: [],
+                        wrongNotes: [],
+                        quizRecords: {}
+                    };
+                    this.saveState();
+                    this.renderStats();
+                }
+            }
+
+            renderSearchResults() {
+                const q = this.searchQuery.toLowerCase();
+
+                const matchedConcepts = HISTORY_DB.concepts.filter(c =>
+                    c.title.toLowerCase().includes(q) ||
+                    c.points.some(p => p.toLowerCase().includes(q)) ||
+                    c.causeEffect.toLowerCase().includes(q)
+                );
+
+                const matchedFigures = HISTORY_DB.figures.filter(f =>
+                    f.name.toLowerCase().includes(q) ||
+                    f.summary.toLowerCase().includes(q)
+                );
+
+                const matchedTimeline = HISTORY_DB.timeline.filter(t =>
+                    t.year.toLowerCase().includes(q) ||
+                    t.title.toLowerCase().includes(q) ||
+                    t.desc.toLowerCase().includes(q)
+                );
+
+                const totalFound = matchedConcepts.length + matchedFigures.length + matchedTimeline.length;
+
+                let html = `
+                    <div class="page-header">
+                        <h2 class="page-title">'${this.searchQuery}' 통합 검색 결과 (${totalFound}건)</h2>
+                        <p class="page-desc">개념 정리, 인물·사건, 역사 연표에서 일치하는 항목을 찾았습니다.</p>
+                    </div>
+                `;
+
+                if (totalFound === 0) {
+                    html += `<div class="card" style="text-align:center; padding:2.5rem;">일치하는 검색 결과가 없습니다. 다른 키워드(예: 세종, 광종, 동학, 6월 민주 항쟁)로 검색해 보세요.</div>`;
+                    this.contentEl.innerHTML = html;
+                    return;
+                }
+
+                if (matchedConcepts.length > 0) {
+                    html += `<h3 style="margin:1.25rem 0 0.75rem; color:var(--navy-800);">시대별 개념 (${matchedConcepts.length}건)</h3>`;
+                    matchedConcepts.forEach(item => {
+                        const era = this.getEraInfo(item.eraId);
+                        html += `
+                            <div class="card" style="border-left:5px solid ${era.color};">
+                                <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                <div class="card-title" style="margin-top:0.5rem;">${item.title}</div>
+                                <ul class="concept-list">${item.points.map(p => `<li>${p}</li>`).join('')}</ul>
+                                <div class="cause-box"><strong>인과관계:</strong> ${item.causeEffect}</div>
+                            </div>
+                        `;
+                    });
+                }
+
+                if (matchedFigures.length > 0) {
+                    html += `<h3 style="margin:1.25rem 0 0.75rem; color:var(--navy-800);">주요 사건 및 인물 (${matchedFigures.length}건)</h3><div class="grid-2">`;
+                    matchedFigures.forEach(fig => {
+                        const era = this.getEraInfo(fig.eraId);
+                        html += `
+                            <div class="card" style="margin-bottom:0;">
+                                <div class="card-top">
+                                    <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                    <span class="type-badge">${fig.category}</span>
+                                </div>
+                                <div class="card-title">${fig.name}</div>
+                                <p style="font-size:0.92rem; color:var(--text-secondary);">${fig.summary}</p>
+                            </div>
+                        `;
+                    });
+                    html += `</div>`;
+                }
+
+                if (matchedTimeline.length > 0) {
+                    html += `<h3 style="margin:1.25rem 0 0.75rem; color:var(--navy-800);">역사 연표 (${matchedTimeline.length}건)</h3>`;
+                    matchedTimeline.forEach(t => {
+                        const era = this.getEraInfo(t.eraId);
+                        html += `
+                            <div class="card" style="padding:1rem 1.25rem;">
+                                <span class="timeline-year">${t.year}</span> · <span class="era-badge" style="background-color:${era.color};">${era.name}</span>
+                                <div style="font-weight:700; margin-top:0.35rem;">${t.title}</div>
+                                <div style="font-size:0.9rem; color:var(--text-secondary);">${t.desc}</div>
+                            </div>
+                        `;
+                    });
+                }
+
+                this.contentEl.innerHTML = html;
+            }
+        }
+
+        const app = new HistoryApp();
+    </script>
+</body>
+</html>
